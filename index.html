@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>weather application</title>
+  </head>
+  <body class="rain">
+    <h1>Weather app</h1>
+    <div class="weather-card">
+      <div class="search-group">
+        <input id="search-input" type="text" placeholder="search cities" />
+        <button id="search-btn" aria-label="search">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+      <h2 id="city-name">Tehran, IR</h2>
+      <p id="temp">🌡️ 24°C</p>
+      <p id="desc">☁️ few clouds</p>
+      <p id="humidity">💧 Humidity: 50%</p>
+      <p id="wind">💨 Wind: 3.5 m/s</p>
+      <p id="rain">🌧️ Rain: 0 mm</p>
+      <img id="icon" alt="Weather Icon" src="./images/sample weather.png" />
+
+      <div class="forecast">
+        <h3>Tomorrow</h3>
+        <p id="forecast-temp">🌡️ 26°C</p>
+        <p id="forecast-desc">☁️ scattered clouds</p>
+      </div>
+    </div>
+    <div class="test-controls">
+      <button id="test-weather-btn">Change Weather-Theme (Test!!!)</button>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

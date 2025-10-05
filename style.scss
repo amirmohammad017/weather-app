@@ -1,0 +1,353 @@
+//  Variables
+$font-family: "Poppins", sans-serif;
+$primary-color: #004aea;
+$secondary-color: #10b981;
+$bg-gradient: linear-gradient(135deg, #4facfe, #00f2fe);
+$card-bg: rgba(0, 0, 0, 0.6);
+$text-color: #fff;
+$border-radius: 16px;
+$transition: all 1s ease;
+
+//  Weather background colors
+$bg-clear: linear-gradient(135deg, #56ccf2, #2f80ed); // sunny blue
+$bg-clouds: linear-gradient(135deg, #757f9a, #d7dde8); // cloudy gray
+$bg-rain: linear-gradient(135deg, #314755, #26a0da); // rainy blue
+$bg-snow: linear-gradient(135deg, #e0eafc, #cfdef3); // snowy light
+$bg-mist: linear-gradient(135deg, #606c88, #3f4c6b); // foggy gray
+$bg-thunderstorm: linear-gradient(135deg, #141e30, #243b55); // storm dark
+
+// Text colors based on weather
+$text-clear: #133580;
+$text-clouds: #1e293b;
+$text-rain: #e0f2fe;
+$text-snow: #1e3a8a;
+$text-mist: #f1f5f9;
+$text-thunderstorm: #facc15;
+
+//  Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin glass-card {
+  background: $card-bg;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: $border-radius;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  text-align: center;
+}
+
+//  Global styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  font-family: $font-family;
+  background: $bg-gradient;
+  color: $text-color;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  --bg-icon: none;
+  transition: $transition;
+}
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+  background: var(--bg-icon) no-repeat center;
+  background-size: 200px 200px;
+  transition: all 0.6s ease;
+}
+
+//  Weather-based backgrounds
+body.clear {
+  background: #87ceeb;
+  h1 {
+    color: $text-clear;
+  }
+}
+body.clouds {
+  background: #b0c4de;
+  h1 {
+    color: $text-clouds;
+  }
+}
+
+body.rain {
+  background: #4a6073;
+  h1 {
+    color: $text-rain;
+  }
+}
+
+body.snow {
+  background: #a7c7e7;
+  h1 {
+    color: $text-snow;
+  }
+}
+
+body.mist {
+  background: #6b7280;
+  h1 {
+    color: $text-mist;
+  }
+}
+
+body.thunderstorm {
+  background: #1e293b;
+  h1 {
+    color: $text-thunderstorm;
+  }
+}
+
+//  Components
+h1 {
+  color: #133580;
+  transition: $transition;
+}
+.weather-card {
+  @include glass-card;
+  width: 320px;
+
+  h2 {
+    margin: 10px 0;
+  }
+
+  p {
+    margin: 5px 0;
+    font-size: 16px;
+  }
+
+  img {
+    width: 80px;
+    margin: 10px 0;
+  }
+
+  .forecast {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+  }
+}
+
+.search-group {
+  @include flex-center;
+  gap: 8px;
+  margin-bottom: 15px;
+
+  input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: $border-radius;
+    border: none;
+    outline: none;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: $border-radius;
+    background: $primary-color;
+    color: $text-color;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: darken($primary-color, 10%);
+    }
+  }
+}
+.test-controls {
+  display: flex;
+  justify-content: center;
+
+  #test-weather-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    background: $secondary-color;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: darken($color: $secondary-color, $amount: 10%);
+      transform: scale(1.05);
+    }
+  }
+}
+body.clear::after {
+  animation: rotate-sun 30s linear infinite, bright-sun 4s linear infinite;
+}
+@keyframes rotate-sun {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bright-sun {
+  0% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+body.clouds::after {
+  animation: cloud-move 2s ease-in-out infinite alternate;
+}
+@keyframes cloud-move {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+body.rain::after {
+  animation: rain-shake 0.8s ease-in-out infinite alternate;
+}
+@keyframes rain-shake {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+
+body.snow::after {
+  animation: snow-fall 8s linear infinite;
+}
+@keyframes snow-fall {
+  0% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(15px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+body.thunderstorm::after {
+  animation: flash 3s infinite;
+}
+@keyframes flash {
+  0%,
+  90%,
+  100% {
+    opacity: 0.15;
+  }
+  95% {
+    opacity: 0.4;
+  }
+}
+
+body.mist::after {
+  animation: mist-flow 8s ease-in-out infinite alternate;
+}
+@keyframes mist-flow {
+  0% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(10px);
+  }
+}
+
+/*  Responsive Design */
+@media (max-width: 480px) {
+  body {
+    gap: 10px;
+    &::after {
+      background-size: 250px;
+      opacity: 0.1;
+    }
+  }
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .weather-card {
+    width: 90%;
+    padding: 1rem;
+    h2 {
+      font-size: 1.7rem;
+    }
+    p {
+      font-size: 1.3rem;
+    }
+    .forecast {
+      h3 {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  .search-group {
+    flex-direction: column;
+  }
+  .search-group input,
+  .search-group button {
+    width: 100%;
+    font-size: 1.2rem;
+    margin-block: 0.2rem;
+    padding: 1rem;
+  }
+  .test-controls {
+    button {
+      font-size: 1.2rem;
+      padding: 1.2rem !important;
+    }
+  }
+}
